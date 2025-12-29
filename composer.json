@@ -1,0 +1,97 @@
+{
+    "name": "laravel-transcription",
+    "description": "A Laravel package providing transcription feature for audio file",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "transcript",
+        "transcription",
+        "speech to text",
+        "audio processing"
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.1",
+        "aws/aws-sdk-php": "^3.269",
+        "guzzlehttp/guzzle": "^6.5",
+        "illuminate/database": "^8.0|^9.0",
+        "php-ffmpeg/php-ffmpeg": "^1.1"
+    },
+    "require-dev": {
+        "doctrine/dbal": "^3.6",
+        "mockery/mockery": "^1.5",
+        "nunomaduro/larastan": "^1.0",
+        "nunomaduro/phpinsights": "^2.6",
+        "onramplab/onr-phpcs-laravel": "^1.2",
+        "orchestra/testbench": "^6.25",
+        "phpmd/phpmd": "^2.13",
+        "phpunit/phpunit": "^9.5",
+        "rector/rector": "^0.15.3",
+        "sempro/phpunit-pretty-print": "^1.4",
+        "spatie/phpunit-watcher": "^1.23",
+        "squizlabs/php_codesniffer": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "OnrampLab\\Transcription\\": "src/",
+            "OnrampLab\\Transcription\\Database\\Factories\\": "database/factories"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OnrampLab\\Transcription\\Tests\\": "tests"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "1.0.0-dev"
+        },
+        "laravel": {
+            "providers": [
+                "OnrampLab\\Transcription\\TranscriptionServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/flex": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "test": [
+            "@php vendor/bin/phpunit"
+        ],
+        "test:watch": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit-watcher watch --filter NoneTest < /dev/tty"
+        ],
+        "psr2check": [
+            "@php vendor/bin/phpcs --standard=PSR2 src/"
+        ],
+        "psr2autofix": [
+            "@php vendor/bin/phpcbf --standard=PSR2 src/"
+        ],
+        "docs": [
+            "@php tools/phpDocumentor"
+        ],
+        "insights": [
+            "@php vendor/bin/phpinsights --no-interaction"
+        ],
+        "insights:fix": [
+            "@php vendor/bin/phpinsights --no-interaction --fix"
+        ],
+        "dependencies:check": [
+            "phpmd src text rulesets.xml"
+        ],
+        "rector": [
+            "vendor/bin/rector process src --dry-run"
+        ],
+        "rector:fix": [
+            "vendor/bin/rector process src"
+        ]
+    }
+}
