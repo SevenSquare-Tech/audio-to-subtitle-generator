@@ -3,6 +3,8 @@
 A Laravel package providing transcription features for audio files.
 It helps convert speech to text using audio processing and cloud-based transcription services.
 
+[Complete Guide to Build a Language Learning App in Flutter from Scratch.](https://www.sevensquaretech.com/audio-to-subtitle-generator-php-laravel-with-github-code/)
+
 ---
 
 ## 📦 Package Information
